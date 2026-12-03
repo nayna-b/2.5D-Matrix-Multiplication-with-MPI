@@ -1,0 +1,73 @@
+Loading required environment modules...
+
+Due to MODULEPATH changes, the following have been reloaded:
+  1) UCC/1.2.0         3) libevent/2.1.12       5) numactl/2.0.16
+  2) binutils/2.40     4) libpciaccess/0.17     6) zlib/.1.2.13
+
+The following have been reloaded with a version change:
+  1) GCCcore/12.3.0 => GCCcore/13.2.0     5) XZ/.5.4.2 => XZ/.5.4.4
+  2) OpenMPI/4.1.5 => OpenMPI/4.1.6       6) hwloc/2.9.1 => hwloc/2.9.2
+  3) PMIx/4.2.4 => PMIx/4.2.6             7) libfabric/1.18.0 => libfabric/1.19.0
+  4) UCX/1.14.1 => UCX/1.15.0             8) libxml2/2.11.4 => libxml2/2.11.5
+
+Environment setup complete.
+Cleaning and compiling the multiply executable...
+/bin/rm -rf multiply multiply-debug multiply-trace 
+mpicxx -O2 -g  -o multiply multiply.cpp -lrt
+mpicxx -O0 -g  -o multiply-debug multiply.cpp -lrt
+mpecxx -mpilog -O2 -g -o multiply-trace multiply.cpp -lrt 
+Compilation successful.
+Starting matrix multiplication runs...
+===================================================
+[1] Launching multiply with P=1 processes and c=1 layers...
+srun: Warning: can't run 1 processes on 5 nodes, setting nnodes to 1
+2.5D Matrix Multiplication finished in: 407.5896 seconds
+[1] Run completed for P=1, c=1.
+===================================================
+[2] Launching multiply with P=4 processes and c=1 layers...
+srun: Warning: can't run 4 processes on 5 nodes, setting nnodes to 4
+2.5D Matrix Multiplication finished in: 103.8456 seconds
+[2] Run completed for P=4, c=1.
+===================================================
+[3] Launching multiply with P=8 processes and c=2 layers...
+2.5D Matrix Multiplication finished in: 52.1382 seconds
+[3] Run completed for P=8, c=2.
+===================================================
+[4] Launching multiply with P=9 processes and c=1 layers...
+2.5D Matrix Multiplication finished in: 47.5074 seconds
+[4] Run completed for P=9, c=1.
+===================================================
+[5] Launching multiply with P=16 processes and c=1 layers...
+2.5D Matrix Multiplication finished in: 29.3085 seconds
+[5] Run completed for P=16, c=1.
+===================================================
+[6] Launching multiply with P=25 processes and c=1 layers...
+srun: Warning: can't honor --ntasks-per-node set to 16 which doesn't match the requested tasks 25 with the number of requested nodes 5. Ignoring --ntasks-per-node.
+2.5D Matrix Multiplication finished in: 22.9949 seconds
+[6] Run completed for P=25, c=1.
+===================================================
+[7] Launching multiply with P=27 processes and c=3 layers...
+srun: Warning: can't honor --ntasks-per-node set to 16 which doesn't match the requested tasks 27 with the number of requested nodes 5. Ignoring --ntasks-per-node.
+2.5D Matrix Multiplication finished in: 20.6943 seconds
+[7] Run completed for P=27, c=3.
+===================================================
+[8] Launching multiply with P=32 processes and c=2 layers...
+srun: Warning: can't honor --ntasks-per-node set to 16 which doesn't match the requested tasks 32 with the number of requested nodes 5. Ignoring --ntasks-per-node.
+2.5D Matrix Multiplication finished in: 21.8140 seconds
+[8] Run completed for P=32, c=2.
+===================================================
+[9] Launching multiply with P=36 processes and c=1 layers...
+srun: Warning: can't honor --ntasks-per-node set to 16 which doesn't match the requested tasks 36 with the number of requested nodes 5. Ignoring --ntasks-per-node.
+2.5D Matrix Multiplication finished in: 19.7319 seconds
+[9] Run completed for P=36, c=1.
+===================================================
+[10] Launching multiply with P=64 processes and c=4 layers...
+srun: Warning: can't honor --ntasks-per-node set to 16 which doesn't match the requested tasks 64 with the number of requested nodes 5. Ignoring --ntasks-per-node.
+2.5D Matrix Multiplication finished in: 17.9697 seconds
+[10] Run completed for P=64, c=4.
+===================================================
+[11] Launching multiply with P=72 processes and c=2 layers...
+srun: Warning: can't honor --ntasks-per-node set to 16 which doesn't match the requested tasks 72 with the number of requested nodes 5. Ignoring --ntasks-per-node.
+2.5D Matrix Multiplication finished in: 18.6272 seconds
+[11] Run completed for P=72, c=2.
+All experiments completed successfully.
